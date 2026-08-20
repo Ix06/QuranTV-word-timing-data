@@ -38,12 +38,31 @@ The whole auto-wake-at-prayer-time feature depends on Android's `AlarmManager` (
 - **Requires a Mac** — Xcode only runs on macOS, no Windows/Linux path exists for iOS/tvOS development. This is a real practical gap versus the current all-Windows dev setup and needs to be sorted (own a Mac, use a cloud Mac service, etc.) before any coding starts.
 - A physical Apple TV device is recommended for realistic testing of background/wake behavior — the Simulator won't reliably reflect real standby/wake behavior.
 
+## Pre-Mac prep already done (see `tvos/` folder in this repo)
+
+Everything that didn't require a Mac has been prepared ahead of time, so the
+first Xcode session can start building immediately:
+
+- `tvos/RESEARCH_FINDINGS.md` — resolves the "biggest open technical risk"
+  below. Verdict: true unattended auto-wake-from-standby is **not possible**
+  on tvOS via any public API; a redesigned two-tier approach (foreground
+  real playback + background best-effort notification) is recommended.
+- `tvos/ARCHITECTURE.md` — stack choice (SwiftUI/MVVM), folder structure,
+  data model plan, and key design decisions (manual city picker, azan
+  interrupt/resume state machine, RTL handling).
+- `tvos/MAC_SETUP_CHECKLIST.md` — step-by-step: Xcode install, $99 Developer
+  Program enrollment, new project creation, adding the Adhan-swift
+  dependency, real-device testing plan.
+- `tvos/Sources/` — an untested Swift/SwiftUI source scaffold (models,
+  services, view models, views) matching the architecture doc, ready to
+  drop into a fresh Xcode project. Never compiled — see its own README for
+  what to verify first.
+
 ## Suggested first steps for the new conversation
 
-1. Get access to a Mac (or a cloud Mac build service) and Xcode set up — nothing else can start without this.
-2. Prototype/research whether tvOS can wake the Apple TV and start audio playback at an exact scheduled time with the app not running. This determines whether the core feature is viable as designed, or needs a redesigned (notification-then-manual-tap) fallback.
-3. If viable at good-enough reliability: scope a minimal MVP (Quran playback + basic azan alert) before attempting full feature parity with the Android app.
-4. If not viable: come back and discuss the redesigned approach before investing further build time.
+1. Get access to a Mac (or a cloud Mac build service) and Xcode set up — nothing else can start without this. Then work through `tvos/MAC_SETUP_CHECKLIST.md`.
+2. ~~Prototype/research whether tvOS can wake the Apple TV...~~ Done — see `tvos/RESEARCH_FINDINGS.md`. Confirm the conclusion on a real device per the checklist, but don't re-derive it from scratch.
+3. Scope a minimal MVP using the redesigned two-tier azan approach (foreground real playback + background notification fallback) — `tvos/ARCHITECTURE.md` has the plan.
 
 ## Reference only (not reusable)
 
